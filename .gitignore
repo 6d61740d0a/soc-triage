@@ -1,0 +1,12 @@
+target/
+build/
+dist/
+nbproject/private/
+nb-configuration.xml
+*.class
+*.log
+verificacion_resultados.tsv
+.idea/
+*.iml
+.vscode/
+.DS_Store

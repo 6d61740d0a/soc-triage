@@ -1,0 +1,8 @@
+ip,hostname,criticidad
+10.0.0.5,srv-bd-clientes,4
+10.0.0.8,controlador-dominio,4
+10.0.0.10,srv-correo,3
+10.0.0.20,srv-web-publico,3
+10.0.0.30,srv-archivos,2
+10.0.1.15,pc-contabilidad-01,2
+10.0.1.50,impresora-piso2,1

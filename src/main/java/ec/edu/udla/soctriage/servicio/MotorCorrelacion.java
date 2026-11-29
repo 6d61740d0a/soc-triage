@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * MÓDULO 1 — Ingesta, deduplicación y correlación de alertas.
+ * Módulo 1: ingesta, deduplicación y correlación de alertas.
  *
  * <p>Proceso por lote:</p>
  * <ol>
@@ -27,7 +27,7 @@ import java.util.Set;
  *       <li>descartar si está en la lista blanca;</li>
  *       <li>deduplicar: misma huella (firma + IP origen + IP destino) dentro de 5 minutos;</li>
  *       <li>registrar sin incidente si la confianza es &lt; 0,2 y el activo tiene criticidad 1;</li>
- *       <li>correlacionar: misma IP de origen y categoría dentro de 15 minutos → mismo incidente;</li>
+ *       <li>correlacionar: misma IP de origen y categoría dentro de 15 minutos: mismo incidente;</li>
  *       <li>si no hay correlación, crear un incidente nuevo.</li>
  *     </ul>
  *   </li>
@@ -46,11 +46,11 @@ public class MotorCorrelacion {
 
     /** ids de alertas ya procesadas (evita procesar dos veces el mismo archivo). */
     private final Set<String> idsProcesados = new HashSet<>();
-    /** huella → fecha de la alerta original, para la ventana de deduplicación. */
+    /** huella -> fecha de la alerta original, para la ventana de deduplicación. */
     private final Map<String, LocalDateTime> huellaVista = new HashMap<>();
-    /** huella → incidente al que pertenece, para contar los duplicados absorbidos. */
+    /** huella -> incidente al que pertenece, para contar los duplicados absorbidos. */
     private final Map<String, Incidente> incidentePorHuella = new HashMap<>();
-    /** clave de correlación (IP origen + categoría) → último incidente abierto con esa clave. */
+    /** clave de correlación (IP origen + categoría) -> último incidente abierto con esa clave. */
     private final Map<String, Incidente> incidentesAbiertos = new HashMap<>();
     /** todos los incidentes generados, en orden de creación. */
     private final List<Incidente> historico = new ArrayList<>();

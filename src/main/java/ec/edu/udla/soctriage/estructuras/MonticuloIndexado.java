@@ -10,13 +10,13 @@ import java.util.Map;
 import java.util.function.Function;
 
 /**
- * Montículo binario de máximos indexado (implementación propia — Alternativa B del Progreso 1).
+ * Montículo binario de máximos indexado (implementación propia, Alternativa B del Progreso 1).
  *
  * <p>Combina dos estructuras:</p>
  * <ul>
  *   <li>Un arreglo dinámico ({@code ArrayList}) que guarda el árbol binario completo:
  *       el hijo izquierdo de i está en 2i+1, el derecho en 2i+2 y el padre en (i-1)/2.</li>
- *   <li>Una tabla hash ({@code HashMap}) clave → posición en el arreglo, para encontrar
+ *   <li>Una tabla hash ({@code HashMap}) clave -> posición en el arreglo, para encontrar
  *       cualquier elemento en O(1) y poder actualizar su prioridad sin recorrer el montículo.</li>
  * </ul>
  *
@@ -30,7 +30,7 @@ public class MonticuloIndexado<K, T> {
 
     private final List<T> datos = new ArrayList<>();
     private final Map<K, Integer> posiciones = new HashMap<>();
-    private final Comparator<T> comparador;      // compara(a, b) > 0  ⇒  a es más urgente que b
+    private final Comparator<T> comparador;      // compara(a, b) > 0  significa que a es más urgente que b
     private final Function<T, K> extractorClave;
 
     public MonticuloIndexado(Comparator<T> comparador, Function<T, K> extractorClave) {
@@ -153,7 +153,7 @@ public class MonticuloIndexado<K, T> {
         return posiciones.size() == datos.size();
     }
 
-    // ------------------------------------------------------------------ operaciones internas
+    // operaciones internas
 
     /** Sube el elemento mientras sea más urgente que su padre. Devuelve la posición final. */
     private int subir(int i) {

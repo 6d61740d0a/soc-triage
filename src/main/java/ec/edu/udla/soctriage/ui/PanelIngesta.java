@@ -215,7 +215,7 @@ public class PanelIngesta extends JPanel {
         return p;
     }
 
-    // ---------------------------------------------------------------- acciones
+    // acciones
 
     private void elegirArchivo() {
         JFileChooser fc = new JFileChooser(new File("data"));

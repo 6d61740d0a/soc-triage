@@ -12,7 +12,7 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * MÓDULO 2 — Priorización (triaje) de incidentes.
+ * Módulo 2: priorización (triaje) de incidentes.
  *
  * <p>Mantiene la cola de atención en un {@link MonticuloIndexado}: el incidente más urgente
  * siempre está en la raíz. Recibe los incidentes del motor de correlación como observador.</p>
@@ -41,7 +41,7 @@ public class GestorPriorizacion implements ObservadorIncidentes {
         this.estrategia = estrategia;
     }
 
-    // ----------------------------------------------------------- llegada de incidentes
+    // llegada de incidentes
 
     @Override
     public void incidenteCreado(Incidente inc) {
@@ -83,7 +83,7 @@ public class GestorPriorizacion implements ObservadorIncidentes {
         }
     }
 
-    // ----------------------------------------------------------- operaciones del módulo
+    // operaciones del módulo
 
     /** Consulta el incidente más urgente sin retirarlo. O(1). */
     public Incidente verSiguiente() {

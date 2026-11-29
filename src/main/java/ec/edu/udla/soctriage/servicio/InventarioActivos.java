@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Inventario de activos indexado por IP (HashMap → búsqueda O(1) promedio).
+ * Inventario de activos indexado por IP (HashMap, búsqueda O(1) promedio).
  * En el Progreso 2 es un componente de apoyo; el módulo completo de inventario queda para la entrega final.
  */
 public class InventarioActivos {

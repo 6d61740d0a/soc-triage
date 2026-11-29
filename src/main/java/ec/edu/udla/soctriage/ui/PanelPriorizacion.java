@@ -149,7 +149,7 @@ public class PanelPriorizacion extends JPanel {
         return p;
     }
 
-    // ---------------------------------------------------------------- acciones
+    // acciones
 
     public void atenderSiguiente() {
         try {

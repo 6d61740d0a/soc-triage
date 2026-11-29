@@ -36,7 +36,7 @@ public class VerificacionFuncional {
     public static void main(String[] args) throws Exception {
         out = new PrintStream(System.out, true, StandardCharsets.UTF_8);
 
-        // ------------------------------------------------------------- MÓDULO 1
+        // MÓDULO 1
         SocTriage s = sistemaNuevo();
         ResultadoLectura lec = s.getLector().leerAlertas(DATOS.resolve("alertas_normal.csv"));
         ResumenIngesta r = s.getMotor().procesar(lec.getAlertasValidas());
@@ -92,7 +92,7 @@ public class VerificacionFuncional {
         caso("VF07", "M1 · Formulario manual con dato inválido", "CVSS = \"abc\"",
                 "Se rechaza con mensaje: CVSS 'abc' no es un número", msgManual, msgManual.contains("no es un número"));
 
-        // ------------------------------------------------------------- MÓDULO 2
+        // MÓDULO 2
         GestorPriorizacion g = s.getPriorizacion();
         PrioridadPonderada formula = new PrioridadPonderada();
         Incidente prueba = incidente("T-1", 9.8, 0.95, 4, LocalDateTime.of(2026, 11, 20, 8, 0));
@@ -204,7 +204,7 @@ public class VerificacionFuncional {
                 r.getRecibidas() == 10_000 && ms < 2000 && inv && ordenOk);
     }
 
-    // --------------------------------------------------------------------- utilidades
+    // utilidades
 
     private static SocTriage sistemaNuevo() {
         SocTriage s = new SocTriage();
@@ -245,7 +245,7 @@ public class VerificacionFuncional {
     private static void imprimir() {
         int ok = 0;
         for (String[] f : filas) {
-            out.println("──────────────────────────────────────────────────────────────");
+            out.println("-".repeat(62));
             out.println(f[0] + " · " + f[1]);
             out.println("  Entrada  : " + f[2]);
             out.println("  Esperado : " + f[3]);
@@ -253,7 +253,7 @@ public class VerificacionFuncional {
             out.println("  Cumple   : " + f[5]);
             if (f[5].equals("Sí")) ok++;
         }
-        out.println("──────────────────────────────────────────────────────────────");
+        out.println("-".repeat(62));
         out.printf("Resultado: %d de %d casos cumplen.%n", ok, filas.size());
         // salida en formato separado por tabuladores para pegar en el informe
         try (PrintStream tsv = new PrintStream("verificacion_resultados.tsv", StandardCharsets.UTF_8)) {

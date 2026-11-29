@@ -2,7 +2,7 @@
 
 Sistema en Java para gestionar los incidentes de ciberseguridad de un Centro de Operaciones de Seguridad (SOC): recibe las alertas de las herramientas de detección, elimina duplicados, las agrupa en incidentes y los ordena por urgencia para que el analista atienda primero lo más grave.
 
-Proyecto de **Programación III (ISWZ2102)** — Universidad de Las Américas, Quito.
+Proyecto de **Programación III (ISWZ2102)**, Universidad de Las Américas, Quito.
 
 ## Integrantes
 

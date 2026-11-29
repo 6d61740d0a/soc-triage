@@ -1,0 +1,121 @@
+@startuml uml_servicios
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam classFontSize 12
+skinparam defaultFontName DejaVu Sans
+skinparam class {
+  BackgroundColor #F7F9FC
+  BorderColor #1F3A5F
+  ArrowColor #1F3A5F
+}
+skinparam class<<pendiente>> {
+  BackgroundColor #EEEEEE
+  BorderColor #9E9E9E
+  FontColor #757575
+}
+title SOC-Triage · Progreso 2 · Estructuras, servicios e interfaz
+
+package "estructuras" {
+  class "MonticuloIndexado<K,T>" as MI {
+    - datos : List<T>
+    - posiciones : Map<K,Integer>
+    - comparador : Comparator<T>
+    + insertar(e : T)
+    + verMaximo() : T
+    + extraerMaximo() : T
+    + obtener(clave : K) : T
+    + actualizar(clave : K)
+    + reconstruir()
+    + enOrden() : List<T>
+    + verificarInvariantes() : boolean
+    - subir(i) / bajar(i) / intercambiar(i, j)
+  }
+  class Ordenamiento <<utilidad>> {
+    + {static} mergeSort(lista, comparador) : List<T>
+  }
+}
+
+package "servicio" {
+  class SocTriage <<fachada>> {
+    + cargarConfiguracion(carpeta : Path) : List<String>
+    + reiniciar()
+  }
+  class LectorCSV {
+    + leerAlertas(archivo : Path) : ResultadoLectura
+    + leerActivos(archivo : Path) : List<Activo>
+    + leerListaBlanca(archivo : Path) : List<String>
+  }
+  class ValidadorAlerta {
+    + construir(...) : Alerta
+  }
+  class ResultadoLectura
+  class InventarioActivos {
+    - porIp : Map<String,Activo>
+    + criticidadDe(ip : String) : int
+  }
+  class ListaBlanca {
+    - valores : Set<String>
+    + contiene(a : Alerta) : boolean
+  }
+  class MotorCorrelacion <<Módulo 1>> {
+    - idsProcesados : Set<String>
+    - huellaVista : Map<String,LocalDateTime>
+    - incidentesAbiertos : Map<String,Incidente>
+    + procesar(lote : List<Alerta>) : ResumenIngesta
+  }
+  class ResumenIngesta
+  interface ObservadorIncidentes {
+    + incidenteCreado(i : Incidente)
+    + incidenteActualizado(i : Incidente)
+    + loteProcesado()
+  }
+  class GestorPriorizacion <<Módulo 2>> {
+    - reloj : LocalDateTime
+    + verSiguiente() : Incidente
+    + atenderSiguiente() : Incidente
+    + avanzarReloj(min : int)
+    + buscarPorId(id : String) : Incidente
+    + colaOrdenada() : List<Incidente>
+    + slaVencidos() : int
+  }
+  interface EstrategiaPrioridad {
+    + calcular(i : Incidente, ahora) : double
+  }
+  class PrioridadPonderada {
+    - pesoCvss = 0,5
+    - pesoCriticidad = 0,3
+    - pesoConfianza = 0,2
+  }
+  class AsignadorAnalistas <<pendiente>>
+  class GeneradorReportes <<pendiente>>
+}
+
+package "ui (Swing)" {
+  class VentanaPrincipal
+  class PanelIngesta
+  class PanelPriorizacion
+}
+
+SocTriage *-- LectorCSV
+SocTriage *-- ValidadorAlerta
+SocTriage *-- InventarioActivos
+SocTriage *-- ListaBlanca
+SocTriage *-- MotorCorrelacion
+SocTriage *-- GestorPriorizacion
+LectorCSV ..> ValidadorAlerta : usa
+LectorCSV ..> ResultadoLectura : crea
+MotorCorrelacion --> InventarioActivos
+MotorCorrelacion --> ListaBlanca
+MotorCorrelacion ..> Ordenamiento : usa
+MotorCorrelacion ..> ResumenIngesta : crea
+MotorCorrelacion --> "0..*" ObservadorIncidentes : notifica
+ObservadorIncidentes <|.. GestorPriorizacion
+GestorPriorizacion *-- MI : cola
+GestorPriorizacion --> EstrategiaPrioridad
+EstrategiaPrioridad <|.. PrioridadPonderada
+AsignadorAnalistas ..> GestorPriorizacion : consumirá
+VentanaPrincipal *-- PanelIngesta
+VentanaPrincipal *-- PanelPriorizacion
+PanelIngesta --> SocTriage
+PanelPriorizacion --> GestorPriorizacion
+@enduml

@@ -1,0 +1,110 @@
+@startuml uml_modelo
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam classFontSize 12
+skinparam defaultFontName DejaVu Sans
+skinparam class {
+  BackgroundColor #F7F9FC
+  BorderColor #1F3A5F
+  ArrowColor #1F3A5F
+}
+skinparam class<<pendiente>> {
+  BackgroundColor #EEEEEE
+  BorderColor #9E9E9E
+  FontColor #757575
+}
+title SOC-Triage · Progreso 2 · Paquetes modelo y excepciones
+
+package "modelo" {
+  class Alerta {
+    - id : String
+    - fechaHora : LocalDateTime
+    - fuente : String
+    - firma : String
+    - ipOrigen : String
+    - ipDestino : String
+    - cvss : double
+    - confianza : double
+    + getHuella() : String
+    + getClaveCorrelacion() : String
+  }
+  class Incidente {
+    - id : String
+    - fechaCreacion : LocalDateTime
+    - ultimaAlerta : LocalDateTime
+    - cvssMaximo : double
+    - confianzaMaxima : double
+    - criticidadActivo : int
+    - duplicadosAbsorbidos : int
+    - prioridad : double
+    + agregarAlerta(a : Alerta, criticidad : int)
+    + registrarDuplicado()
+    + minutosEnCola(ahora) : long
+    + slaRestante(ahora) : long
+    + setPrioridad(p : double)
+  }
+  abstract class Indicador {
+    # valor : String
+    + {abstract} getTipo() : String
+    + {abstract} esValido() : boolean
+  }
+  class IndicadorIP
+  class IndicadorHash
+  class IndicadorDominio
+  class Activo {
+    - ip : String
+    - hostname : String
+    - criticidad : int
+  }
+  enum Categoria {
+    MALWARE
+    FUERZA_BRUTA
+    PHISHING
+    ESCANEO
+    EXFILTRACION
+    DENEGACION_SERVICIO
+    OTRO
+    + desdeTexto(t : String) : Categoria
+  }
+  enum Severidad {
+    CRITICA
+    ALTA
+    MEDIA
+    BAJA
+    - umbralMinimo : double
+    - slaMinutos : int
+    + desdePrioridad(p : double) : Severidad
+  }
+  enum EstadoIncidente {
+    EN_COLA
+    EN_ATENCION
+  }
+}
+
+package "excepciones" {
+  class DatosInvalidosException {
+    - linea : int
+  }
+  class ArchivoInvalidoException
+  class ColaVaciaException
+}
+
+package "pendiente (entrega final)" {
+  class Analista <<pendiente>>
+  class Turno <<pendiente>>
+}
+
+Indicador <|-- IndicadorIP
+Indicador <|-- IndicadorHash
+Indicador <|-- IndicadorDominio
+Alerta "1" *-- "0..*" Indicador : indicadores
+Alerta --> "1" Categoria
+Incidente "1" o-- "1..*" Alerta : alertas
+Incidente --> Categoria
+Incidente --> Severidad
+Incidente --> EstadoIncidente
+Analista ..> Incidente : atenderá
+Analista --> Turno
+DatosInvalidosException -[hidden]- ArchivoInvalidoException
+ArchivoInvalidoException -[hidden]- ColaVaciaException
+@enduml

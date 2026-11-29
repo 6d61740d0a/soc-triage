@@ -9,8 +9,7 @@ Proyecto de **Programación III (ISWZ2102)**, Universidad de Las Américas, Quit
 | Integrante | Responsabilidad principal |
 |---|---|
 | Miguel Torres | Módulo 2: montículo indexado (`MonticuloIndexado`), `GestorPriorizacion`, `PrioridadPonderada`, `PanelPriorizacion` |
-| Mathias Zea | Módulo 1 (entrada): `LectorCSV`, `ValidadorAlerta`, indicadores de compromiso, excepciones, `PanelIngesta` |
-| Maikel Cachimuel | Módulo 1 (proceso): `MotorCorrelacion`, `Ordenamiento` (Merge Sort), `ListaBlanca`, `InventarioActivos`, `VentanaPrincipal`, verificación funcional |
+| Mathias Zea | Módulo 1 (entrada y proceso): `LectorCSV`, `ValidadorAlerta`, indicadores de compromiso, excepciones, `PanelIngesta`, `MotorCorrelacion`, `Ordenamiento` (Merge Sort), `ListaBlanca`, `InventarioActivos`, `VentanaPrincipal`, verificación funcional |
 
 ## Estado del avance (Progreso 2)
 
